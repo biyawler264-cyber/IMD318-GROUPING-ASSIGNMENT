@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - La Dolce Vita</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">La <span class="logo-pink">Dolce</span> Vita <span class="nav-branch">🌿</span></div>
+    <div class="nav-links">
+      <a href="login.html" class="active">LOGIN</a>
+      <a href="home.html">HOME</a>
+      <a href="aboutus.html">ABOUT US</a>
+      <a href="menu.html">MENU</a>
+      <a href="location.html">LOCATION</a>
+      <a href="contactus.html">CONTACT US</a>
+      <a href="FAQ.html">FAQ</a>
+      <a href="ordernow.html" class="order-btn">ORDER NOW</a>
+    </div>
+  </nav>
+
+  <div class="wave-divider top-wave"></div>
+
+  <main>
+    <section class="login-container">
+      
+      <!-- Login Card -->
+      <div class="login-card" id="loginView">
+        <h2>Welcome Back</h2>
+        <p class="login-subtitle">Log in to your La Dolce Vita account</p>
+        
+        <form onsubmit="handleLoginSubmit(event)">
+          <div class="form-group">
+            <label>EMAIL ADDRESS</label>
+            <input type="email" id="loginEmail" class="form-input" placeholder="alex@example.com" required>
+          </div>
+          
+          <div class="form-group">
+            <label>PASSWORD</label>
+            <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" required>
+          </div>
+          
+          <div class="login-options">
+            <label class="remember-me">
+              <!-- ID REMEMBER ME DITAMBAH DI SINI -->
+              <input type="checkbox" id="rememberMe"> Remember me
+            </label>
+            <a href="#" class="forgot-password" onclick="switchAuthView('forgotView')">Forgot Password?</a>
+          </div>
+          
+          <button type="submit" class="submit-btn login-btn">LOG IN</button>
+        </form>
+        
+        <div class="login-footer">
+          <p>Don't have an account? <a href="#" onclick="switchAuthView('signupView')">Sign up now</a></p>
+        </div>
+      </div>
+
+      <!-- Sign Up Card -->
+      <div class="login-card" id="signupView" style="display: none;">
+        <h2>Create Account</h2>
+        <p class="login-subtitle">Join La Dolce Vita family today</p>
+        
+        <form onsubmit="handleSignupSubmit(event)">
+          <div class="form-group">
+            <label>EMAIL ADDRESS</label>
+            <input type="email" id="signupEmail" class="form-input" placeholder="alex@example.com" required>
+          </div>
+          
+          <div class="form-group">
+            <label>PASSWORD</label>
+            <input type="password" id="signupPassword" class="form-input" placeholder="••••••••" required>
+          </div>
+          
+          <div class="form-group">
+            <label>CONFIRM PASSWORD</label>
+            <input type="password" id="signupConfirmPassword" class="form-input" placeholder="••••••••" required>
+          </div>
+          
+          <button type="submit" class="submit-btn login-btn">SIGN UP</button>
+        </form>
+        
+        <div class="login-footer">
+          <p>Already have an account? <a href="#" onclick="switchAuthView('loginView')">Log in now</a></p>
+        </div>
+      </div>
+
+      <!-- Forgot Password Card -->
+      <div class="login-card" id="forgotView" style="display: none;">
+        <h2>Reset Password</h2>
+        <p class="login-subtitle">Enter your registered email to retrieve password</p>
+        
+        <form onsubmit="handleForgotSubmit(event)">
+          <div class="form-group">
+            <label>EMAIL ADDRESS</label>
+            <input type="email" id="forgotEmail" class="form-input" placeholder="alex@example.com" required>
+          </div>
+          
+          <button type="submit" class="submit-btn login-btn">RETRIEVE PASSWORD</button>
+        </form>
+        
+        <div class="login-footer">
+          <p>Back to <a href="#" onclick="switchAuthView('loginView')">Log in</a></p>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <div class="wave-divider middle-wave"></div>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <span class="marquee-item">BELLA CIAO <span class="star">✴</span></span>
+      <span class="marquee-item">APERITIVO HOUR · 7PM–3AM <span class="star">✴</span></span>
+      <span class="marquee-item">MOKA & CORNETTO <span class="star">✴</span></span>
+      <span class="marquee-item">LA DOLCE VITA <span class="star">✴</span></span>
+      <span class="marquee-item">MI AMOR <span class="star">✴</span></span>
+      <span class="marquee-item">SIP & SAVOUR <span class="star">✴</span></span>
+      <span class="marquee-item">EVENING SOIRÉE <span class="star">✴</span></span>
+    </div>
+  </div>
+
+  <div class="wave-divider bottom-wave"></div>
+
+  <!-- Tapak jam digital -->
+<div class="jam-container">
+  <span id="digitalClock">00:00:00</span>
+</div>
+
+  <!-- JAVASCRIPT LOGIK UNTUK REMEMBER ME -->
+  <script>
+    function switchAuthView(viewId) {
+      document.getElementById('loginView').style.display = 'none';
+      document.getElementById('signupView').style.display = 'none';
+      document.getElementById('forgotView').style.display = 'none';
+      document.getElementById(viewId).style.display = 'block';
+    }
+
+    function handleSignupSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('signupEmail').value.trim();
+      const password = document.getElementById('signupPassword').value;
+      const confirmPassword = document.getElementById('signupConfirmPassword').value;
+
+      if (password !== confirmPassword) {
+        alert("Ops! Password and Confirm Password do not match.");
+        return;
+      }
+
+      localStorage.setItem('user_' + email, password);
+      alert("Registration successful! You can now log in.");
+      switchAuthView('loginView');
+      document.getElementById('loginEmail').value = email;
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const rememberMeChecked = document.getElementById('rememberMe').checked; // Ambil status tick
+      
+      const savedPassword = localStorage.getItem('user_' + email);
+
+      if (savedPassword && savedPassword === password) {
+        alert("Welcome back! Login successful.");
+        sessionStorage.setItem('userLoggedIn', 'true');
+        
+        // Logik Simpan / Padam Emel
+        if (rememberMeChecked) {
+          localStorage.setItem('rememberedEmail', email);
+        } else {
+          localStorage.removeItem('rememberedEmail');
+        }
+
+        window.location.replace("home.html");
+      } else {
+        alert("Invalid email or password! Please try again or create an account.");
+      }
+    }
+
+    function handleForgotSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('forgotEmail').value.trim();
+      const savedPassword = localStorage.getItem('user_' + email);
+
+      if (savedPassword) {
+        alert("Account found! Your password is: " + savedPassword);
+        switchAuthView('loginView');
+        document.getElementById('loginEmail').value = email;
+      } else {
+        alert("No account found with this email address.");
+      }
+    }
+
+    // FUNGSI UTAMAKAN AUTOMATIK ISI BILA PAGE REFRESH
+    window.addEventListener('load', function() {
+      const savedEmail = localStorage.getItem('rememberedEmail');
+      if (savedEmail) {
+        document.getElementById('loginEmail').value = savedEmail;
+        document.getElementById('rememberMe').checked = true;
+      }
+    });
+    document.addEventListener('DOMContentLoaded', function() {
+    function updateClock() {
+      const clockElement = document.getElementById('digitalClock');
+      if (clockElement) {
+        const now = new Date();
+        let hours = String(now.getHours()).padStart(2, '0');
+        let minutes = String(now.getMinutes()).padStart(2, '0');
+        let seconds = String(now.getSeconds()).padStart(2, '0');
+        
+        clockElement.innerText = `${hours}:${minutes}:${seconds}`;
+      }
+    }
+    setInterval(updateClock, 1000);
+    updateClock(); // Jalankan masa serta-merta
+  });
+  </script>
+
+  <footer>
+        <p>&copy; 2026 La Dolce Vita &bull; All Rights Reserved. <abbr title="Thank You">TY</abbr> for coming!</p>
+        <abbr title="Established">Est.</abbr> May 2026 &bull; 
+        <abbr title="Last Updated">Rev.</abbr> 17 June 2026
+    </footer>
+
+</body>
+</html>

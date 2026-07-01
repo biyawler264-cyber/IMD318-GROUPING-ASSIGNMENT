@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - La Dolce Vita</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">La <span class="logo-pink">Dolce</span> Vita <span class="nav-branch">🌿</span></div>
+    <div class="nav-links">
+      <a href="login.html">LOGIN</a>
+      <a href="home.html" class="active">HOME</a>
+      <a href="aboutus.html">ABOUT US</a>
+      <a href="menu.html">MENU</a>
+      <a href="location.html">LOCATION</a>
+      <a href="contactus.html">CONTACT US</a>
+      <a href="FAQ.html">FAQ</a>
+      <a href="ordernow.html" class="order-btn">ORDER NOW</a>
+    </div>
+  </nav>
+
+  <div class="wave-divider top-wave"></div>
+
+  <section class="hero">
+    <div class="hero-left-card">
+      <div class="hero-tag">
+        <span class="tag-branch">🌿</span> KUALA LUMPUR • EST. 2024 
+      </div>
+      <h1 class="hero-title">
+        La <span class="italic-pink">Dolce</span> Vita <span class="sketch-heart">♡</span>
+      </h1>
+      <p class="hero-sub">Every Cup, Every Moment, Every Smile.</p>
+      <div class="hero-action">
+        <a href="menu.html" class="explore-btn">EXPLORE THE MENU</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wave-divider middle-wave"></div>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <span class="marquee-item">BENVENUTI <span class="star">✴</span></span>
+      <span class="marquee-item">OPEN DAILY · 10AM–10PM <span class="star">✴</span></span>
+      <span class="marquee-item">COFFEE <span class="star">✴</span></span>
+      <span class="marquee-item">LA DOLCE VITA <span class="star">✴</span></span>
+      <span class="marquee-item">CON AMORE <span class="star">✴</span></span>
+      <span class="marquee-item">SIP & SAVOUR <span class="star">✴</span></span>
+      <span class="marquee-item">PASTRIES <span class="star">✴</span></span>
+      <span class="marquee-item">BENVENUTI <span class="star">✴</span></span>
+      <span class="marquee-item">OPEN DAILY · 10AM–10PM <span class="star">✴</span></span>
+      <span class="marquee-item">COFFEE <span class="star">✴</span></span>
+      <span class="marquee-item">LA DOLCE VITA <span class="star">✴</span></span>
+      <span class="marquee-item">CON AMORE <span class="star">✴</span></span>
+      <span class="marquee-item">SIP & SAVOUR <span class="star">✴</span></span>
+      <span class="marquee-item">PASTRIES <span class="star">✴</span></span>
+    </div>
+  </div>
+
+  <div class="wave-divider bottom-wave"></div>
+
+  <!-- Tapak jam digital -->
+<div class="jam-container">
+  <span id="digitalClock">00:00:00</span>
+</div>
+
+  <script>
+    if (sessionStorage.getItem('userLoggedIn') !== 'true') {
+      alert("Access denied! Please log in first.");
+      window.location.replace("login.html");
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+    function updateClock() {
+      const clockElement = document.getElementById('digitalClock');
+      if (clockElement) {
+        const now = new Date();
+        let hours = String(now.getHours()).padStart(2, '0');
+        let minutes = String(now.getMinutes()).padStart(2, '0');
+        let seconds = String(now.getSeconds()).padStart(2, '0');
+        
+        clockElement.innerText = `${hours}:${minutes}:${seconds}`;
+      }
+    }
+    setInterval(updateClock, 1000);
+    updateClock(); // Jalankan masa serta-merta
+  });
+  </script>
+
+  <footer>
+        <p>&copy; 2026 La Dolce Vita &bull; All Rights Reserved. <abbr title="Thank You">TY</abbr> for coming!</p>
+        <abbr title="Established">Est.</abbr> May 2026 &bull; 
+        <abbr title="Last Updated">Rev.</abbr> 17 June 2026
+    </footer>
+
+</body>
+</html>

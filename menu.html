@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Menu | La Dolce Vita</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">La <span class="logo-pink">Dolce</span> Vita <span class="nav-branch">🌿</span></div>
+    <div class="nav-links">
+      <a href="home.html">HOME</a>
+      <a href="aboutus.html">ABOUT US</a>
+      <a href="menu.html"class="active">MENU</a>
+      <a href="location.html">LOCATION</a>
+      <a href="contactus.html">CONTACT US</a>
+      <a href="FAQ.html">FAQ</a>
+      <a href="ordernow.html" class="order-btn">ORDER NOW</a>
+    </div>
+  </nav>
+
+  <div class="wave-divider top-wave"></div>
+
+  <main>
+    <h1>Our Menu</h1>
+    <p>Sip & savour from our curated collections below.</p>
+
+    <div class="menu-nav-container">
+      <button class="menu-nav-btn active" onclick="switchCategory('recommended')">RECOMMENDED</button>
+      <button class="menu-nav-btn" onclick="switchCategory('drinks')">DRINKS</button>
+      <button class="menu-nav-btn" onclick="switchCategory('main-food')">MAIN FOOD</button>
+      <button class="menu-nav-btn" onclick="switchCategory('dessert')">DESSERT</button>
+    </div>
+
+    <section id="recommended" class="menu-category-section active-section">
+      <h2 class="menu-group-title">Chef's Recommended</h2>
+      <div class="menu-grid">
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper">
+            <span class="chef-badge">MUST TRY ✦</span>
+            <img src="image/MANGO MATCHA.jpg" alt="Mango Matcha" class="menu-item-img">
+          </div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Mango Matcha</h3>
+            <div class="menu-item-bottom">
+              <span class="menu-item-price">RM 14.00</span>
+              <button class="add-to-cart-btn" onclick="addToCart('Mango Matcha', 14.00)">ADD TO CART</button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper">
+            <span class="chef-badge">POPULAR ✦</span>
+            <img src="image/CHOCO LATTE.jpg" alt="Choco Latte" class="menu-item-img">
+          </div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Choco Latte</h3>
+            <div class="menu-item-bottom">
+              <span class="menu-item-price">RM 12.00</span>
+              <button class="add-to-cart-btn" onclick="addToCart('Choco Latte', 12.00)">ADD TO CART</button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper">
+            <span class="chef-badge">BEST SELLER ✦</span>
+            <img src="image/BUTTERMILK RICE.jpg" alt="Buttermilk Rice" class="menu-item-img">
+          </div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Buttermilk Rice</h3>
+            <div class="menu-item-bottom">
+              <span class="menu-item-price">RM 15.50</span>
+              <button class="add-to-cart-btn" onclick="addToCart('Buttermilk Rice', 15.50)">ADD TO CART</button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper">
+            <img src="image/MOJITO STRAWBERRY.jpg" alt="Mojito Strawberry" class="menu-item-img">
+          </div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Mojito Strawberry</h3>
+            <div class="menu-item-bottom">
+              <span class="menu-item-price">RM 11.00</span>
+              <button class="add-to-cart-btn" onclick="addToCart('Mojito Strawberry', 11.00)">ADD TO CART</button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper">
+            <img src="image/MATILDA CAKE.jpg" alt="Matilda Cakes" class="menu-item-img">
+          </div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Matilda Cakes</h3>
+            <div class="menu-item-bottom">
+              <span class="menu-item-price">RM 16.00</span>
+              <button class="add-to-cart-btn" onclick="addToCart('Matilda Cakes', 16.00)">ADD TO CART</button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper">
+            <img src="image/RED VELVET COOKIES.jpg" alt="Red Velvet Cookies" class="menu-item-img">
+          </div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Red Velvet Cookies</h3>
+            <div class="menu-item-bottom">
+              <span class="menu-item-price">RM 8.50</span>
+              <button class="add-to-cart-btn" onclick="addToCart('Red Velvet Cookies', 8.50)">ADD TO CART</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="drinks" class="menu-category-section">
+      
+      <h2 class="menu-group-title">Matcha Series</h2>
+      <div class="menu-grid">
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/matcha latte.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Matcha Latte</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 12.00</span><button class="add-to-cart-btn" onclick="addToCart('Matcha Latte', 12.00)">ADD TO CART</button></div>
+          </div>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/STRAWBERRY MATCHA.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Strawberry Matcha</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 13.50</span><button class="add-to-cart-btn" onclick="addToCart('Strawberry Matcha', 13.50)">ADD TO CART</button></div>
+          </div>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/BLUEBERRY MATCHA.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Blueberry Matcha</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 13.50</span><button class="add-to-cart-btn" onclick="addToCart('Blueberry Matcha', 13.50)">ADD TO CART</button></div>
+          </div>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/MANGO MATCHA.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Mango Matcha</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 14.00</span><button class="add-to-cart-btn" onclick="addToCart('Mango Matcha', 14.00)">ADD TO CART</button></div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="menu-group-title">Coffee Series</h2>
+      <div class="menu-grid">
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/AMERICANO.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Americano</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 9.00</span><button class="add-to-cart-btn" onclick="addToCart('Americano', 9.00)">ADD TO CART</button></div>
+          </div>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/COFFEE LATTE.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Coffee Latte</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 11.00</span><button class="add-to-cart-btn" onclick="addToCart('Coffee Latte', 11.00)">ADD TO CART</button></div>
+          </div>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/CAPPUCINO.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Cappuccino</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 11.00</span><button class="add-to-cart-btn" onclick="addToCart('Cappuccino', 11.00)">ADD TO CART</button></div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="menu-group-title">Other Drinks</h2>
+      <div class="menu-grid">
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/CHOCO LATTE.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Choco Latte</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 12.00</span><button class="add-to-cart-btn" onclick="addToCart('Choco Latte', 12.00)">ADD TO CART</button></div>
+          </div>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/BROWN SUGAR LATTE.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Brown Sugar Latte</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 13.00</span><button class="add-to-cart-btn" onclick="addToCart('Brown Sugar Latte', 13.00)">ADD TO CART</button></div>
+          </div>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/THAI TEA.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Thai Tea</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 10.00</span><button class="add-to-cart-btn" onclick="addToCart('Thai Tea', 10.00)">ADD TO CART</button></div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="menu-group-title">Fresh Drinks</h2>
+      <div class="menu-grid">
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/MOJITO STRAWBERRY.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Mojito Strawberry</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 11.00</span><button class="add-to-cart-btn" onclick="addToCart('Mojito Strawberry', 11.00)">ADD TO CART</button></div>
+          </div>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/MANGO BLUEBERRY SODA.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Mango Blueberry Soda</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 12.50</span><button class="add-to-cart-btn" onclick="addToCart('Mango Blueberry Soda', 12.50)">ADD TO CART</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="main-food" class="menu-category-section">
+      <h2 class="menu-group-title">Main Food</h2>
+      <div class="menu-grid">
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/SPHAGETTI BOLOGNESE.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Spaghetti Bolognese</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 16.00</span><button class="add-to-cart-btn" onclick="addToCart('Spaghetti Bolognese', 16.00)">ADD TO CART</button></div>
+          </div>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/SPAGHETTI CARBONARA.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Spaghetti Carbonara</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 17.00</span><button class="add-to-cart-btn" onclick="addToCart('Spaghetti Carbonara', 17.00)">ADD TO CART</button></div>
+          </div>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/BUTTERMILK RICE.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Buttermilk Rice</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 15.50</span><button class="add-to-cart-btn" onclick="addToCart('Buttermilk Rice', 15.50)">ADD TO CART</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dessert" class="menu-category-section">
+      
+      <h2 class="menu-group-title">Cakes</h2>
+      <div class="menu-grid">
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/MATILDA CAKE.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Matilda Cakes</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 16.00</span><button class="add-to-cart-btn" onclick="addToCart('Matilda Cakes', 16.00)">ADD TO CART</button></div>
+          </div>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/CHEESECAKE.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Cheesecakes</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 14.00</span><button class="add-to-cart-btn" onclick="addToCart('Cheesecakes', 14.00)">ADD TO CART</button></div>
+          </div>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/STRAWBERRY CHEESECAKE.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Strawberry Cheesecakes</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 15.00</span><button class="add-to-cart-btn" onclick="addToCart('Strawberry Cheesecakes', 15.00)">ADD TO CART</button></div>
+          </div>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/BLUEBERRY CHEESECAKE.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Blueberry Cheesecakes</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 15.00</span><button class="add-to-cart-btn" onclick="addToCart('Blueberry Cheesecakes', 15.00)">ADD TO CART</button></div>
+          </div>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/RED VELVET CAKE.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Red Velvet Cakes</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 15.50</span><button class="add-to-cart-btn" onclick="addToCart('Red Velvet Cakes', 15.50)">ADD TO CART</button></div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="menu-group-title">Cookies</h2>
+      <div class="menu-grid">
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/CHOCOLATE COOKIES.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Chocolate Cookies</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 7.50</span><button class="add-to-cart-btn" onclick="addToCart('Chocolate Cookies', 7.50)">ADD TO CART</button></div>
+          </div>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/DOUBLE CHOC COOKIES.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Double Choco Cookies</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 8.00</span><button class="add-to-cart-btn" onclick="addToCart('Double Choco Cookies', 8.00)">ADD TO CART</button></div>
+          </div>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/WHITE MACADAMIA COOKIES.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">White Macadamia Cookies</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 9.00</span><button class="add-to-cart-btn" onclick="addToCart('White Macadamia Cookies', 9.00)">ADD TO CART</button></div>
+          </div>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/RED VELVET COOKIES.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Red Velvet Cookies</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 8.50</span><button class="add-to-cart-btn" onclick="addToCart('Red Velvet Cookies', 8.50)">ADD TO CART</button></div>
+          </div>
+        </div>
+        <div class="menu-item-card">
+          <div class="menu-item-img-wrapper"><img src="image/PISTACHIO COOKIES.jpg" class="menu-item-img"></div>
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Pistachio Cookies</h3>
+            <div class="menu-item-bottom"><span class="menu-item-price">RM 9.50</span><button class="add-to-cart-btn" onclick="addToCart('Pistachio Cookies', 9.50)">ADD TO CART</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="wave-divider middle-wave"></div>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <span class="marquee-item">BENVENUTI <span class="star">✴</span></span>
+      <span class="marquee-item">OPEN DAILY · 10AM–10PM <span class="star">✴</span></span>
+      <span class="marquee-item">COFFEE <span class="star">✴</span></span>
+      <span class="marquee-item">LA DOLCE VITA <span class="star">✴</span></span>
+      <span class="marquee-item">CON AMORE <span class="star">✴</span></span>
+      <span class="marquee-item">SIP & SAVOUR <span class="star">✴</span></span>
+      <span class="marquee-item">PASTRIES <span class="star">✴</span></span>
+      <span class="marquee-item">BENVENUTI <span class="star">✴</span></span>
+      <span class="marquee-item">OPEN DAILY · 10AM–10PM <span class="star">✴</span></span>
+      <span class="marquee-item">COFFEE <span class="star">✴</span></span>
+      <span class="marquee-item">LA DOLCE VITA <span class="star">✴</span></span>
+      <span class="marquee-item">CON AMORE <span class="star">✴</span></span>
+      <span class="marquee-item">SIP & SAVOUR <span class="star">✴</span></span>
+      <span class="marquee-item">PASTRIES <span class="star">✴</span></span>
+    </div>
+  </div>
+
+  <div class="wave-divider bottom-wave"></div>
+
+  <!-- Tapak jam digital -->
+<div class="jam-container">
+  <span id="digitalClock">00:00:00</span>
+</div>
+
+
+
+  <script>
+    function switchCategory(categoryId) {
+      const sections = document.querySelectorAll('.menu-category-section');
+      sections.forEach(section => section.classList.remove('active-section'));
+      
+      const buttons = document.querySelectorAll('.menu-nav-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      
+      document.getElementById(categoryId).classList.add('active-section');
+      event.currentTarget.classList.add('active');
+    }
+
+    // Fungsi telah dibetulkan untuk simpan data ke localStorage sebelum buat alert
+    function addToCart(itemName, price) {
+      let cart = JSON.parse(localStorage.getItem('cafeCart')) || [];
+      
+      // Semak jika item sudah ada dalam cart
+      let existingItem = cart.find(item => item.name === itemName);
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({ name: itemName, price: price, quantity: 1 });
+      }
+      
+      // Simpan semula ke localStorage
+      localStorage.setItem('cafeCart', JSON.stringify(cart));
+
+      alert("Menu successfully added! You can proceed to Order Now to view your order.");
+    }
+    if (sessionStorage.getItem('userLoggedIn') !== 'true') {
+      alert("Access denied! Please log in first.");
+      window.location.replace("login.html");
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+    function updateClock() {
+      const clockElement = document.getElementById('digitalClock');
+      if (clockElement) {
+        const now = new Date();
+        let hours = String(now.getHours()).padStart(2, '0');
+        let minutes = String(now.getMinutes()).padStart(2, '0');
+        let seconds = String(now.getSeconds()).padStart(2, '0');
+        
+        clockElement.innerText = `${hours}:${minutes}:${seconds}`;
+      }
+    }
+    setInterval(updateClock, 1000);
+    updateClock(); // Jalankan masa serta-merta
+  });
+  </script>
+
+<footer>
+        <p>&copy; 2026 La Dolce Vita &bull; All Rights Reserved. <abbr title="Thank You">TY</abbr> for coming!</p>
+        <abbr title="Established">Est.</abbr> May 2026 &bull; 
+        <abbr title="Last Updated">Rev.</abbr> 17 June 2026
+    </footer>
+
+</body>
+</html>

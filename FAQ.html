@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ | La Dolce Vita</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">La <span class="logo-pink">Dolce</span> Vita <span class="nav-branch">🌿</span></div>
+    <div class="nav-links">
+      <a href="login.html">LOGIN</a>
+      <a href="home.html">HOME</a>
+      <a href="aboutus.html">ABOUT US</a>
+      <a href="menu.html">MENU</a>
+      <a href="location.html">LOCATION</a>
+      <a href="contactus.html">CONTACT US</a>
+      <a href="FAQ.html" class="active">FAQ</a>
+      <a href="ordernow.html" class="order-btn">ORDER NOW</a>
+    </div>
+  </nav>
+
+  <div class="wave-divider top-wave"></div>
+
+  <main>
+    <header class="contact-header">
+      <h1>Frequently Asked Questions</h1>
+      <p>Have questions? We have got the answers right here.</p>
+    </header>
+
+    <section class="faq-container">
+      <div class="faq-wrapper">
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>What are your operation hours?</span>
+            <span class="faq-icon">＋</span>
+          </button>
+          <div class="faq-answer">
+            <p>We are open daily from 10:00 AM to 10:00 PM. Our kitchen closes 30 minutes before the closing time.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Where is your café located?</span>
+            <span class="faq-icon">＋</span>
+          </button>
+          <div class="faq-answer">
+            <p>We are proudly located at Pavilion Kuala Lumpur. You can check our exact location map on our Location page!</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Are your foods and drinks halal?</span>
+            <span class="faq-icon">＋</span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes, all our ingredients are Muslim-friendly, pork-free, alcohol-free, and sourced carefully from certified halal suppliers.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>How can I place an order online?</span>
+            <span class="faq-icon">＋</span>
+          </button>
+          <div class="faq-answer">
+            <p>It is very simple! Go to our Menu page, click "ADD TO CART" on any foods or drinks you love, then navigate to the Order Now page to complete your delivery or table details.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Do you offer options for vegetarians?</span>
+            <span class="faq-icon">＋</span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes, we do have vegetarian-friendly choices especially in our pastries section and drinks collection. Feel free to ask our staff for assistance!</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <div class="wave-divider middle-wave"></div>
+
+  <!-- RUNNING MARQUEE -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <span class="marquee-item">BENVENUTI <span class="star">✴</span></span>
+      <span class="marquee-item">OPEN DAILY · 10AM–10PM <span class="star">✴</span></span>
+      <span class="marquee-item">COFFEE <span class="star">✴</span></span>
+      <span class="marquee-item">LA DOLCE VITA <span class="star">✴</span></span>
+      <span class="marquee-item">CON AMORE <span class="star">✴</span></span>
+      <span class="marquee-item">SIP & SAVOUR <span class="star">✴</span></span>
+      <span class="marquee-item">PASTRIES <span class="star">✴</span></span>
+      <span class="marquee-item">BENVENUTI <span class="star">✴</span></span>
+      <span class="marquee-item">OPEN DAILY · 10AM–10PM <span class="star">✴</span></span>
+      <span class="marquee-item">COFFEE <span class="star">✴</span></span>
+      <span class="marquee-item">LA DOLCE VITA <span class="star">✴</span></span>
+      <span class="marquee-item">CON AMORE <span class="star">✴</span></span>
+      <span class="marquee-item">SIP & SAVOUR <span class="star">✴</span></span>
+      <span class="marquee-item">PASTRIES <span class="star">✴</span></span>
+    </div>
+  </div>
+
+  <div class="wave-divider bottom-wave"></div>
+
+  <!-- Tapak jam digital -->
+<div class="jam-container">
+  <span id="digitalClock">00:00:00</span>
+</div>
+
+  <script>
+    function toggleFaq(button) {
+      // Tutup soalan lain yang sedang terbuka (Optional, untuk kekal kemas)
+      const allItems = document.querySelectorAll('.faq-item');
+      allItems.forEach(item => {
+        const btn = item.querySelector('.faq-question');
+        const ans = item.querySelector('.faq-answer');
+        if (btn !== button && btn.classList.contains('active')) {
+          btn.classList.remove('active');
+          ans.style.maxHeight = null;
+          item.querySelector('.faq-icon').innerText = '＋';
+        }
+      });
+
+      // Buka atau tutup soalan yang ditekan
+      button.classList.toggle('active');
+      const answer = button.nextElementSibling;
+      const icon = button.querySelector('.faq-icon');
+
+      if (button.classList.contains('active')) {
+        answer.style.maxHeight = answer.scrollHeight + "px";
+        icon.innerText = '－';
+      } else {
+        answer.style.maxHeight = null;
+        icon.innerText = '＋';
+      }
+    }
+      if (sessionStorage.getItem('userLoggedIn') !== 'true') {
+      alert("Access denied! Please log in first.");
+      window.location.replace("login.html");
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+    function updateClock() {
+      const clockElement = document.getElementById('digitalClock');
+      if (clockElement) {
+        const now = new Date();
+        let hours = String(now.getHours()).padStart(2, '0');
+        let minutes = String(now.getMinutes()).padStart(2, '0');
+        let seconds = String(now.getSeconds()).padStart(2, '0');
+        
+        clockElement.innerText = `${hours}:${minutes}:${seconds}`;
+      }
+    }
+    setInterval(updateClock, 1000);
+    updateClock(); // Jalankan masa serta-merta
+  });
+  </script>
+
+<footer>
+        <p>&copy; 2026 La Dolce Vita &bull; All Rights Reserved. <abbr title="Thank You">TY</abbr> for coming!</p>
+        <abbr title="Established">Est.</abbr> May 2026 &bull; 
+        <abbr title="Last Updated">Rev.</abbr> 17 June 2026
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Your Restaurant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+ <nav>
+    <div class="nav-logo">La <span class="logo-pink">Dolce</span> Vita <span class="nav-branch">🌿</span></div>
+    <div class="nav-links">
+      <a href="login.html" >LOGIN</a>
+      <a href="home.html">HOME</a>
+      <a href="aboutus.html" class="active">ABOUT US</a>
+      <a href="menu.html">MENU</a>
+      <a href="location.html">LOCATION</a>
+      <a href="contactus.html">CONTACT US</a>
+      <a href="FAQ.html">FAQ</a>
+      <a href="ordernow.html" class="order-btn">ORDER NOW</a>
+    </div>
+  </nav>
+
+  <div class="wave-divider top-wave"></div>
+
+  <main>
+    <header class="about-header">
+      <h1>About Us</h1>
+      <p>Get to know us!</p>
+    </header>
+
+    <!-- LOGO TENGAH-TENGAH DENGAN IMAGE MAP -->
+    <section class="about-logo-container">
+      <img src="image/logo la dolce vita.png" usemap="#logomap" class="about-logo-img" alt="La Dolce Vita Logo">
+      
+      <!-- Image Map Declaration -->
+      <map name="logomap">
+        <area shape="rect" coords="20,40,430,130" alt="FAQ Page" href="FAQ.html">
+        <area shape="rect" coords="50,140,400,280" alt="Location Page" href="location.html">
+      </map>
+
+      <!-- SEKSYEN DISCLAIMER / PENAFIAN -->
+      <div class="map-disclaimer">
+        📌 <strong>Logo Image Navigation Guide:</strong><br>
+        • Click on the <strong>"La Dolce Vita, Everyday" text</strong> to go directly to <strong>the (FAQ) page</strong>.<br>
+        • Click on the <strong>"Café chair & table icon/image, La Dolce" text </strong> to view our location on <strong> the (Location) page</strong>.
+      </div>
+    </section>
+
+    <!-- KOTAK PASAL CAFE (DI BAWAH LOGO) -->
+    <section class="cafe-info-card">
+      <h2>Our Story</h2>
+      <p><b>Benvenuti </b>to <b>La Dolce Vita</b>, your cozy coffee destination in the heart of <b>Pavilion Kuala Lumpur</b>. Whether you're starting your morning with a freshly brewed coffee, taking a break from shopping, or catching up with friends, we offer a warm and welcoming space for every occasion.
+         Our menu features a selection of premium coffee, refreshing beverages, delicious pastries, and satisfying light meals, all prepared with care to ensure quality and great taste. With a comfortable atmosphere and friendly service, <b>La Dolce Vita</b> is the perfect place to relax, recharge, and create memorable moments.
+         At <b>La Dolce Vita</b>, every visit is an opportunity to enjoy great coffee, good company, and the simple pleasures of everyday life.</p>
+    </section>
+
+    <!-- KOTAK GAMBAR / VIDEO SAHAJA (TIADA TULISAN) -->
+    <div class="media-container">
+  <!-- Bahagian Video -->
+  <video class="media-item" controls>
+    <source src="video/VIDEO.MP4" type="video/mp4">
+  </video>
+
+  <!-- Bahagian Gambar (image_0a973e.jpg) -->
+  <img src="image/GAMBAR CAFE.jpg" alt="La Dolce Vita Counter" class="media-item">
+</div>
+
+    <!-- AUDIO PLAYER SECTION (DI BAWAH KOTAK GAMBAR) -->
+    <section class="audio-showcase-container">
+      <h4>🎵 Listen to Our Cafe Ambiance Sound</h4>
+      <audio controls>
+        <source src="audio/ROSÉ - drinks or coffee (official audio) - ROSÉ.mp3" type="audio/mpeg">
+      </audio>
+    </section>
+  </main>
+
+  <div class="wave-divider middle-wave"></div>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <span class="marquee-item">BENVENUTI <span class="star">✴</span></span>
+      <span class="marquee-item">OPEN DAILY · 10AM–10PM <span class="star">✴</span></span>
+      <span class="marquee-item">COFFEE <span class="star">✴</span></span>
+      <span class="marquee-item">LA DOLCE VITA <span class="star">✴</span></span>
+      <span class="marquee-item">CON AMORE <span class="star">✴</span></span>
+      <span class="marquee-item">SIP & SAVOUR <span class="star">✴</span></span>
+      <span class="marquee-item">PASTRIES <span class="star">✴</span></span>
+      <span class="marquee-item">BENVENUTI <span class="star">✴</span></span>
+      <span class="marquee-item">OPEN DAILY · 10AM–10PM <span class="star">✴</span></span>
+      <span class="marquee-item">COFFEE <span class="star">✴</span></span>
+      <span class="marquee-item">LA DOLCE VITA <span class="star">✴</span></span>
+      <span class="marquee-item">CON AMORE <span class="star">✴</span></span>
+      <span class="marquee-item">SIP & SAVOUR <span class="star">✴</span></span>
+      <span class="marquee-item">PASTRIES <span class="star">✴</span></span>
+    </div>
+  </div>
+
+  <div class="wave-divider bottom-wave"></div>
+
+  <!-- Tapak jam digital -->
+<div class="jam-container">
+  <span id="digitalClock">00:00:00</span>
+</div>
+
+  <script>
+    if (sessionStorage.getItem('userLoggedIn') !== 'true') {
+      alert("Access denied! Please log in first.");
+      window.location.replace("login.html");
+    }
+     document.addEventListener('DOMContentLoaded', function() {
+    function updateClock() {
+      const clockElement = document.getElementById('digitalClock');
+      if (clockElement) {
+        const now = new Date();
+        let hours = String(now.getHours()).padStart(2, '0');
+        let minutes = String(now.getMinutes()).padStart(2, '0');
+        let seconds = String(now.getSeconds()).padStart(2, '0');
+        
+        clockElement.innerText = `${hours}:${minutes}:${seconds}`;
+      }
+    }
+    setInterval(updateClock, 1000);
+    updateClock(); // Jalankan masa serta-merta
+  });
+  </script>
+
+  <footer>
+        <p>&copy; 2026 La Dolce Vita &bull; All Rights Reserved. <abbr title="Thank You">TY</abbr> for coming!</p>
+        <abbr title="Established">Est.</abbr> May 2026 &bull; 
+        <abbr title="Last Updated">Rev.</abbr> 17 June 2026
+    </footer>
+
+</body>
+</html>

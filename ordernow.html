@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Now | La Dolce Vita</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+ <nav>
+    <div class="nav-logo">La <span class="logo-pink">Dolce</span> Vita <span class="nav-branch">🌿</span></div>
+    <div class="nav-links">
+      <a href="login.html">LOGIN</a>
+      <a href="home.html">HOME</a>
+      <a href="aboutus.html">ABOUT US</a>
+      <a href="menu.html">MENU</a>
+      <a href="location.html">LOCATION</a>
+      <a href="contactus.html">CONTACT US</a>
+      <a href="FAQ.html">FAQ</a>
+      <a href="ordernow.html" class="active" class="order-btn">ORDER NOW</a>
+    </div>
+  </nav>
+
+  <div class="wave-divider top-wave"></div>
+
+  <main>
+    <header class="contact-header">
+      <h1>Place Your Order</h1>
+      <p>Review your selected items and complete your order.</p>
+    </header>
+
+    <section class="contact-container">
+      <div class="contact-layout-grid">
+        
+        <div class="contact-card cart-checkout-premium-box">
+          <div class="cart-premium-header">
+            <h2>Your Selection</h2>
+            <span class="cart-badge-count" id="cart-count-badge">0 items</span>
+          </div>
+          
+          <div id="cart-items-container" class="cart-items-scroll-area">
+            <div class="empty-cart-message">
+              <span class="empty-cart-icon">🛒</span>
+              <p>No items added yet. Visit the Menu to add items.</p>
+            </div>
+          </div>
+          
+          <div class="cart-summary-box-premium">
+            <div class="summary-row-premium">
+              <span class="summary-label">Total Amount</span>
+              <span id="cart-total-price" class="summary-total-price">RM 0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <h2>Delivery Details</h2>
+          <form onsubmit="handlePlaceOrder(event)">
+            <div class="form-group">
+              <label>YOUR NAME</label>
+              <input type="text" id="orderName" class="form-input" placeholder="Alex Rivera" required>
+            </div>
+            <div class="form-group">
+              <label>PHONE NUMBER</label>
+              <input type="tel" id="orderPhone" class="form-input" placeholder="+60123456789" required>
+            </div>
+            <div class="form-group">
+              <label>DELIVERY ADDRESS / TABLE NUMBER</label>
+              <textarea id="orderAddress" class="form-textarea" rows="3" placeholder="Enter your home address or restaurant table number..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn" id="place-order-submit-btn">CLICK TO ORDER</button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <div class="wave-divider middle-wave"></div>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <span class="marquee-item">BENVENUTI <span class="star">✴</span></span>
+      <span class="marquee-item">OPEN DAILY · 10AM–10PM <span class="star">✴</span></span>
+      <span class="marquee-item">COFFEE <span class="star">✴</span></span>
+      <span class="marquee-item">LA DOLCE VITA <span class="star">✴</span></span>
+      <span class="marquee-item">CON AMORE <span class="star">✴</span></span>
+      <span class="marquee-item">SIP & SAVOUR <span class="star">✴</span></span>
+      <span class="marquee-item">PASTRIES <span class="star">✴</span></span>
+      <span class="marquee-item">BENVENUTI <span class="star">✴</span></span>
+      <span class="marquee-item">OPEN DAILY · 10AM–10PM <span class="star">✴</span></span>
+      <span class="marquee-item">COFFEE <span class="star">✴</span></span>
+      <span class="marquee-item">LA DOLCE VITA <span class="star">✴</span></span>
+      <span class="marquee-item">CON AMORE <span class="star">✴</span></span>
+      <span class="marquee-item">SIP & SAVOUR <span class="star">✴</span></span>
+      <span class="marquee-item">PASTRIES <span class="star">✴</span></span>
+    </div>
+  </div>
+
+  <div class="wave-divider bottom-wave"></div>
+
+<!-- Tapak jam digital -->
+<div class="jam-container">
+  <span id="digitalClock">00:00:00</span>
+</div>
+  
+  <script>
+    function renderCart() {
+      const cartContainer = document.getElementById('cart-items-container');
+      const totalDisplay = document.getElementById('cart-total-price');
+      const badgeCount = document.getElementById('cart-count-badge');
+      const orderBtn = document.getElementById('place-order-submit-btn');
+      
+      let cart = JSON.parse(localStorage.getItem('cafeCart')) || [];
+      
+      if (cart.length === 0) {
+        cartContainer.innerHTML = `
+          <div class="empty-cart-message">
+            <span class="empty-cart-icon">🛒</span>
+            <p>Your cart is empty. Please visit our Menu page to add delicious treats!</p>
+          </div>`;
+        totalDisplay.innerText = "RM 0.00";
+        badgeCount.innerText = "0 items";
+        orderBtn.disabled = true;
+        orderBtn.style.opacity = "0.5";
+        orderBtn.style.cursor = "not-allowed";
+        return;
+      }
+      
+      orderBtn.disabled = false;
+      orderBtn.style.opacity = "1";
+      orderBtn.style.cursor = "pointer";
+      
+      let cartHtml = "";
+      let grandTotal = 0;
+      let totalItems = 0;
+      
+      cart.forEach((item, index) => {
+        let itemTotal = item.price * item.quantity;
+        grandTotal += itemTotal;
+        totalItems += item.quantity;
+        
+        cartHtml += `
+          <div class="premium-checkout-row">
+            <div class="premium-item-left">
+              <span class="premium-item-title">${item.name}</span>
+              <div class="premium-item-meta">
+                <span class="premium-each-price">RM ${item.price.toFixed(2)}</span>
+                <span class="premium-qty-badge">x${item.quantity}</span>
+              </div>
+            </div>
+            <div class="premium-item-right">
+              <span class="premium-subtotal-price">RM ${itemTotal.toFixed(2)}</span>
+              <button class="premium-delete-btn" onclick="removeItem(${index})" title="Remove item">✕</button>
+            </div>
+          </div>
+        `;
+      });
+      
+      cartContainer.innerHTML = cartHtml;
+      totalDisplay.innerText = `RM ${grandTotal.toFixed(2)}`;
+      badgeCount.innerText = `${totalItems} ${totalItems > 1 ? 'items' : 'item'}`;
+    }
+
+    function removeItem(index) {
+      let cart = JSON.parse(localStorage.getItem('cafeCart')) || [];
+      cart.splice(index, 1);
+      localStorage.setItem('cafeCart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function handlePlaceOrder(e) {
+      e.preventDefault();
+      alert("Order dah selesai, makanan akan sampai secepat yang mungkin.");
+      localStorage.removeItem('cafeCart');
+      document.getElementById('orderName').value = '';
+      document.getElementById('orderPhone').value = '';
+      document.getElementById('orderAddress').value = '';
+      renderCart();
+    }
+
+    window.onload = renderCart;
+    if (sessionStorage.getItem('userLoggedIn') !== 'true') {
+      alert("Access denied! Please log in first.");
+      window.location.replace("login.html");
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+    function updateClock() {
+      const clockElement = document.getElementById('digitalClock');
+      if (clockElement) {
+        const now = new Date();
+        let hours = String(now.getHours()).padStart(2, '0');
+        let minutes = String(now.getMinutes()).padStart(2, '0');
+        let seconds = String(now.getSeconds()).padStart(2, '0');
+        
+        clockElement.innerText = `${hours}:${minutes}:${seconds}`;
+      }
+    }
+    setInterval(updateClock, 1000);
+    updateClock(); // Jalankan masa serta-merta
+  });
+  </script>
+
+<footer>
+        <p>&copy; 2026 La Dolce Vita &bull; All Rights Reserved. <abbr title="Thank You">TY</abbr> for coming!</p>
+        <abbr title="Established">Est.</abbr> May 2026 &bull; 
+        <abbr title="Last Updated">Rev.</abbr> 17 June 2026
+    </footer>
+
+</body>
+</html>
